@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angkringan Mas He 19 - Kehangatan Tradisi</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- ==========================================
+         STYLING (CSS KUSTOM)
+         ========================================== -->
+    <style>
+        :root {
+            --primary-gold: #e5a93b;
+            --secondary-gold: #c28e2c;
+            --dark-green: #0a231c;
+            --charcoal: #121212;
+            --warm-brown: #1a110a;
+            --light-cream: #f4eee1;
+            --soft-gray: #a8a8a8;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--charcoal);
+            color: var(--light-cream);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--charcoal);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gold);
+            border-radius: 4px;
+        }
+
+        /* Top Notification Bar */
+        .promo-bar {
+            background-color: var(--primary-gold);
+            color: var(--dark-green);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: rgba(10, 35, 28, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(229, 169, 59, 0.2);
+            transition: var(--transition-smooth);
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            background-color: rgba(18, 18, 18, 0.98);
+            border-bottom: 2px solid var(--primary-gold);
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        .nav-link {
+            color: var(--light-cream) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: var(--transition-smooth);
+            opacity: 0.85;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-gold) !important;
+            opacity: 1;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            min-height: 95vh;
+            background: linear-gradient(rgba(10, 35, 28, 0.85), rgba(18, 18, 18, 0.95)), 
+                        url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=1920') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-badge {
+            background: rgba(229, 169, 59, 0.15);
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.2;
+            color: var(--light-cream);
+        }
+
+        .hero-title span {
+            color: var(--primary-gold);
+            position: relative;
+        }
+
+        .hero-desc {
+            color: var(--soft-gray);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin-bottom: 35px;
+        }
+
+        /* Elegant Buttons */
+        .btn-gold {
+            background-color: var(--primary-gold);
+            color: var(--dark-green);
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 14px 32px;
+            border-radius: 4px;
+            border: 2px solid var(--primary-gold);
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            color: var(--primary-gold);
+            box-shadow: 0 0 20px rgba(229, 169, 59, 0.4);
+        }
+
+        .btn-outline-gold {
+            background-color: transparent;
+            color: var(--primary-gold);
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 14px 32px;
+            border-radius: 4px;
+            border: 2px solid var(--primary-gold);
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+        }
+
+        .btn-outline-gold:hover {
+            background-color: var(--primary-gold);
+            color: var(--dark-green);
+        }
+
+        /* Features/Highlights */
+        .highlight-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(229, 169, 59, 0.1);
+            border-radius: 12px;
+            padding: 30px;
+            transition: var(--transition-smooth);
+            height: 100%;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-gold);
+            background: rgba(10, 35, 28, 0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+        }
+
+        /* Section Headings */
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-gold);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Tentang Section */
+        .about-section {
+            background-color: var(--warm-brown);
+            position: relative;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            padding: 20px;
+        }
+
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 80%;
+            height: 80%;
+            border: 3px solid var(--primary-gold);
+            z-index: 1;
+            border-radius: 8px;
+        }
+
+        .about-img {
+            position: relative;
+            z-index: 2;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background: linear-gradient(var(--charcoal), var(--dark-green), var(--charcoal));
+        }
+
+        .filter-btn {
+            background: transparent;
+            color: var(--light-cream);
+            border: 1px solid rgba(229, 169, 59, 0.3);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            margin: 5px;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-gold);
+            color: var(--dark-green);
+            border-color: var(--primary-gold);
+        }
+
+        /* Menu Card design matching the uploaded warm premium aesthetic */
+        .menu-card {
+            background: linear-gradient(145deg, #161a18, #0a0d0c);
+            border: 1px solid rgba(229, 169, 59, 0.15);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            height: 100%;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 12px 30px rgba(229, 169, 59, 0.15);
+        }
+
+        .menu-img-container {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .menu-card:hover .menu-img {
+            transform: scale(1.1);
+        }
+
+        .menu-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(10, 35, 28, 0.9);
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .menu-content {
+            padding: 24px;
+        }
+
+        .menu-item-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--light-cream);
+            margin-bottom: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .menu-card:hover .menu-item-title {
+            color: var(--primary-gold);
+        }
+
+        .menu-item-desc {
+            color: var(--soft-gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            height: 40px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .menu-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-gold);
+        }
+
+        .btn-detail {
+            background: transparent;
+            border: none;
+            color: var(--primary-gold);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 0;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-detail:hover {
+            color: var(--light-cream);
+            gap: 12px;
+        }
+
+        /* Order Simulator & Cart Floating */
+        .cart-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary-gold);
+            color: var(--dark-green);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 25px rgba(229, 169, 59, 0.4);
+            cursor: pointer;
+            z-index: 999;
+            transition: var(--transition-smooth);
+        }
+
+        .cart-floating:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff3b30;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 800;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Wedang Infographics styling matching uploaded asset Image 1 */
+        .wedang-info-box {
+            background: linear-gradient(135deg, rgba(26, 17, 10, 0.95), rgba(10, 35, 28, 0.95));
+            border: 2px solid var(--primary-gold);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-icon {
+            background: rgba(229, 169, 59, 0.15);
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .ingredient-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(229, 169, 59, 0.3);
+            color: var(--light-cream);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        /* Kontak Section */
+        .contact-section {
+            background-color: var(--warm-brown);
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(229, 169, 59, 0.1);
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(229, 169, 59, 0.2);
+            color: var(--light-cream);
+            padding: 12px 16px;
+            border-radius: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 10px rgba(229, 169, 59, 0.2);
+            color: var(--light-cream);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #060908;
+            border-top: 1px solid rgba(229, 169, 59, 0.2);
+            color: var(--soft-gray);
+            font-size: 0.95rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+            font-weight: 800;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-cream);
+            margin-right: 10px;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(229, 169, 59, 0.2);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary-gold);
+            color: var(--dark-green);
+            transform: translateY(-5px);
+        }
+
+        /* Custom alert/toast container */
+        .custom-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-gold);
+            color: var(--dark-green);
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 9999;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .custom-toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Notification Bar -->
+    <div class="promo-bar py-2 text-center">
+        <i class="fa-solid fa-fire-burner me-2"></i> Nikmati Wedang Tradisional Hangat Hanya Mulai Dari Rp 5.000!
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#beranda">
+                <!-- SVG Traditional Emblem Logo Mas He 19 -->
+                <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-2">
+                    <circle cx="50" cy="50" r="45" stroke="#e5a93b" stroke-width="4" fill="#0a231c"/>
+                    <circle cx="50" cy="50" r="38" stroke="#e5a93b" stroke-width="1" stroke-dasharray="4 4"/>
+                    <path d="M30 45C30 35 40 30 50 30C60 30 70 35 70 45C70 60 50 70 50 75" stroke="#e5a93b" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M35 75H65" stroke="#e5a93b" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="50" cy="45" r="5" fill="#e5a93b"/>
+                </svg>
+                <span class="brand-font fw-bold fs-3 text-white">Mas He<span style="color: var(--primary-gold);">19</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#khasiat">Khasiat Wedang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-gold py-2 px-4" data-bs-toggle="modal" data-bs-target="#orderModal">
+                            <i class="fa-solid fa-clipboard-list me-2"></i>Pesan Sekarang
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: BERANDA (Hero) -->
+    <section id="beranda" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-badge">Angkringan Modern & Higienis</div>
+                    <h1 class="hero-title mb-3">Kehangatan Tradisi <br><span>Angkringan Mas He 19</span></h1>
+                    <p class="hero-desc">Menyajikan aneka wedang herbal otentik Jawa serta kuliner tradisional bakar khas angkringan dengan cita rasa lezat, hangat, dan ramah di kantong.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#menu" class="btn btn-gold"><i class="fa-solid fa-mug-hot me-2"></i> Jelajahi Menu</a>
+                        <a href="#tentang" class="btn btn-outline-gold"><i class="fa-solid fa-circle-info me-2"></i> Cerita Kami</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0 text-center" data-aos="fade-left">
+                    <!-- SVG Ilustrasi Angkringan Wood Cart Estetik -->
+                    <div class="position-relative d-inline-block">
+                        <svg viewBox="0 0 500 400" width="100%" max-width="450" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#e5a93b" stop-opacity="0.3"/>
+                                    <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <!-- Glow effect -->
+                            <circle cx="250" cy="200" r="180" fill="url(#glow)" />
+                            <!-- Ground/Table Shadow -->
+                            <ellipse cx="250" cy="350" rx="180" ry="25" fill="#080808"/>
+                            <!-- Angkringan Roof -->
+                            <path d="M120 180 L250 100 L380 180 Z" fill="#4d2f16" stroke="#e5a93b" stroke-width="4"/>
+                            <path d="M130 180 L250 110 L370 180 Z" fill="#361f0d"/>
+                            <!-- Pillars -->
+                            <rect x="150" y="180" width="15" height="150" fill="#4d2f16" stroke="#e5a93b" stroke-width="2"/>
+                            <rect x="335" y="180" width="15" height="150" fill="#4d2f16" stroke="#e5a93b" stroke-width="2"/>
+                            <!-- Main Cart body -->
+                            <rect x="130" y="270" width="240" height="70" rx="8" fill="#361f0d" stroke="#e5a93b" stroke-width="4"/>
+                            <rect x="150" y="285" width="200" height="40" rx="4" fill="#241408" stroke="#c28e2c" stroke-width="2"/>
+                            <!-- Golden Text on Cart -->
+                            <text x="250" y="312" fill="#e5a93b" font-family="'Playfair Display', serif" font-weight="bold" font-size="20" text-anchor="middle" letter-spacing="3">MAS HE 19</text>
+                            <!-- Warm Hanging Lanterns -->
+                            <circle cx="180" cy="210" r="12" fill="#e5a93b"/>
+                            <path d="M180 180 L180 198" stroke="#e5a93b" stroke-width="2"/>
+                            <circle cx="320" cy="210" r="12" fill="#e5a93b"/>
+                            <path d="M320 180 L320 198" stroke="#e5a93b" stroke-width="2"/>
+                            <!-- Tea Pot & Cups -->
+                            <path d="M210 268 L240 268 L235 240 L215 240 Z" fill="#8c8c8c" stroke="#e5a93b" stroke-width="2"/>
+                            <path d="M210 250 H200" stroke="#e5a93b" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M235 245 C245 245 248 255 242 260" stroke="#e5a93b" stroke-width="2" fill="none"/>
+                            <!-- Smoke elements -->
+                            <path d="M220 230 Q225 220 220 210 T225 190" stroke="#e5a93b" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+                            <path d="M230 232 Q235 222 230 212 T235 192" stroke="#e5a93b" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Highlights Banner -->
+            <div class="row mt-5 pt-5">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="highlight-card text-center">
+                        <div class="highlight-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                        <h4>100% Rempah Asli</h4>
+                        <p class="text-muted mb-0">Seduhan wedang kami menggunakan bahan rimpang dan herbal alami premium pilihan tanpa pemanis buatan.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="highlight-card text-center">
+                        <div class="highlight-icon"><i class="fa-solid fa-wallet"></i></div>
+                        <h4>Harga Terjangkau</h4>
+                        <p class="text-muted mb-0">Hanya dengan Rp 5.000, Anda sudah bisa menikmati kehangatan segelas wedang tradisional berkualitas.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="highlight-card text-center">
+                        <div class="highlight-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+                        <h4>Suasana Estetik</h4>
+                        <p class="text-muted mb-0">Tempat berkumpul yang nyaman, bersih, estetik, dan sarat dengan nuansa keakraban budaya lokal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: TENTANG KAMI -->
+    <section id="tentang" class="about-section py-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-image-wrapper">
+                        <!-- Representasi Angkringan yang Ramai & Estetik -->
+                        <img src="https://images.unsplash.com/photo-1574096079513-d8259312b785?auto=format&fit=crop&q=80&w=800" alt="Suasana Angkringan Mas He" class="about-img">
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0" data-aos="fade-left">
+                    <span class="section-subtitle">Kisah & Filosofi</span>
+                    <h2 class="section-title mb-4 text-start">Angkringan Mas He 19</h2>
+                    <p class="lead" style="color: var(--primary-gold);">"Menyatukan Rasa, Membawa Hangat dalam Keberagaman."</p>
+                    <p class="text-muted">Berawal dari keinginan untuk melestarikan kuliner tradisional Jawa di era modern, Angkringan Mas He 19 hadir menyajikan menu otentik bercita rasa tinggi. Kami percaya bahwa angkringan bukan sekadar tempat makan, melainkan ruang sosial tempat semua orang dari berbagai latar belakang berkumpul, berbincang santai, dan menikmati kedamaian malam.</p>
+                    <p class="text-muted">Kami meracik Wedang Ronde, Wedang Uwuh, dan Bandrek dengan resep warisan leluhur yang khasiatnya sudah teruji bagi kesehatan tubuh. Bersanding dengan cemilan lezat yang dibakar secara tradisional di atas bara arang kayu pilihan.</p>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="fa-solid fa-circle-check text-warning"></i>
+                                <span class="fw-bold">Bahan Higienis</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="fa-solid fa-circle-check text-warning"></i>
+                                <span class="fw-bold">Arang Alami</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="fa-solid fa-circle-check text-warning"></i>
+                                <span class="fw-bold">Resep Tradisional</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="fa-solid fa-circle-check text-warning"></i>
+                                <span class="fw-bold">Pelayanan Ramah</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: MENU KAMI -->
+    <section id="menu" class="menu-section py-5">
+        <div class="container py-5">
+            <div class="text-center section-header" data-aos="fade-up">
+                <span class="section-subtitle">Pilihan Kenikmatan</span>
+                <h2 class="section-title">Menu Angkringan Mas He 19</h2>
+                <p class="text-muted max-w-600 mx-auto mt-3">Nikmati sajian istimewa minuman hangat herbal penambah imun tubuh serta aneka cemilan bakar gurih.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="d-flex justify-content-center flex-wrap mb-5" data-aos="fade-up" data-aos-delay="100">
+                <button class="filter-btn active" onclick="filterMenu('all', this)">Semua Menu</button>
+                <button class="filter-btn" onclick="filterMenu('minuman', this)">Minuman Tradisional</button>
+                <button class="filter-btn" onclick="filterMenu('cemilan', this)">Cemilan & Bakaran</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="row g-4" id="menu-container">
+                <!-- Item 1: Wedang Uwuh -->
+                <div class="col-lg-3 col-md-6 menu-item minuman" data-aos="fade-up" data-aos-delay="100">
+                    <div class="menu-card">
+                        <div class="menu-img-container">
+                            <span class="menu-badge">Favorit</span>
+                            <img src="https://images.unsplash.com/photo-1594911774802-8822a707cff3?auto=format&fit=crop&q=80&w=500" alt="Wedang Uwuh" class="menu-img">
+                        </div>
+                        <div class="menu-content">
+                            <h4 class="menu-item-title">Wedang Uwuh</h4>
+                            <p class="menu-item-desc">Minuman herbal hangat kaya rempah: secang, jahe, kayu manis, cengkeh.</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <span class="menu-price">Rp 5.000</span>
+                                <button class="btn-detail" onclick="showWedangInfo('uwuh')">Khasiat <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Wedang Ronde -->
+                <div class="col-lg-3 col-md-6 menu-item minuman" data-aos="fade-up" data-aos-delay="200">
+                    <div class="menu-card">
+                        <div class="menu-img-container">
+                            <span class="menu-badge">Hangat</span>
+                            <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&q=80&w=500" alt="Wedang Ronde" class="menu-img">
+                        </div>
+                        <div class="menu-content">
+                            <h4 class="menu-item-title">Wedang Ronde</h4>
+                            <p class="menu-item-desc">Sari jahe murni dipadu bola ketan isi kacang manis bertekstur legit kenyal.</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <span class="menu-price">Rp 5.000</span>
+                                <button class="btn-detail" onclick="showWedangInfo('ronde')">Khasiat <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Bandrek -->
+                <div class="col-lg-3 col-md-6 menu-item minuman" data-aos="fade-up" data-aos-delay="300">
+                    <div class="menu-card">
+                        <div class="menu-img-container">
+                            <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=500" alt="Bandrek" class="menu-img">
+                        </div>
+                        <div class="menu-content">
+                            <h4 class="menu-item-title">Bandrek</h4>
+                            <p class="menu-item-desc">Minuman jahe kental dengan rasa pedas hangat yang mantap ditambah rempah.</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <span class="menu-price">Rp 5.000</span>
+                                <button class="btn-detail" onclick="showWedangInfo('bandrek')">Khasiat <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4: Boba All Varian -->
+                <div class="col-lg-3 col-md-6 menu-item minuman" data-aos="fade-up" data-aos-delay="400">
+                    <div class="menu-card">
+                        <div class="menu-img-container">
+                            <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&q=80&w=500" alt="Boba Milk Tea" class="menu-img">
+                        </div>
+                        <div class="menu-content">
+                            <h4 class="menu-item-title">Boba All Varian</h4>
+                            <p class="menu-item-desc">Minuman dingin susu creamy berpadu boba kenyal rasa manis brown sugar.</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <span class="menu-price">Rp 5.000</span>
+                                <button class="btn-detail" onclick="showToast('Nikmati manisnya boba favorit Anda!')">Segar <i class="fa-solid fa-ice-cream"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5: Sosis & Baso Bakar -->
+                <div class="col-lg-3 col-md-6 menu-item cemilan" data-aos="fade-up" data-aos-delay="100">
+                    <div class="menu-card">
+                        <div class="menu-img-container">
+                            <span class="menu-badge">Best Seller</span>
+                            <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&q=80&w=500" alt="Sosis Bakar" class="menu-img">
+                        </div>
+                        <div class="menu-content">
+                            <h4 class="menu-item-title">Baso & Sosis Bakar</h4>
+                            <p class="menu-item-desc">Baso & sosis jumbo dibakar dengan bumbu barbecue manis pedas khas Mas He.</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <span class="menu-price">Rp 5.000</span>
+                                <button class="btn-detail" onclick="showToast('Sosis & Baso bakar dipanggang fresh di atas arang!')">Gurih <i class="fa-solid fa-fire"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6: Pempek & Lenggang -->
+                <div class="col-lg-3 col-md-6 menu-item cemilan" data-aos="fade-up" data-aos-delay="200">
+                    <div class="menu-card">
+                        <div class="menu-img-container">
+                            <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&q=80&w=500" alt="Pempek" class="menu-img">
+                        </div>
+                        <div class="menu-content">
+                            <h4 class="menu-item-title">Pempek / Lenggang</h4>
+                            <p class="menu-item-desc">Pempek ikan asli khas dengan kuah cuko manis asam pedas yang legit.</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <span class="menu-price">Rp 5.000</span>
+                                <button class="btn-detail" onclick="showToast('Cuko kental menggunakan gula aren asli!')">Otentik <i class="fa-solid fa-pepper-hot"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 7: Tekwan -->
+                <div class="col-lg-3 col-md-6 menu-item cemilan" data-aos="fade-up" data-aos-delay="300">
+                    <div class="menu-card">
+                        <div class="menu-img-container">
+                            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&q=80&w=500" alt="Tekwan" class="menu-img">
+                        </div>
+                        <div class="menu-content">
+                            <h4 class="menu-item-title">Tekwan</h4>
+                            <p class="menu-item-desc">Sup bola ikan gurih berpadu bihun, jamur kuping, dan kuah kaldu udang hangat.</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <span class="menu-price">Rp 5.000</span>
+                                <button class="btn-detail" onclick="showToast('Disajikan panas dengan taburan seledri dan bawang goreng!')">Segar <i class="fa-solid fa-bowl-food"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 8: Tempe Mendoan -->
+                <div class="col-lg-3 col-md-6 menu-item cemilan" data-aos="fade-up" data-aos-delay="400">
+                    <div class="menu-card">
+                        <div class="menu-img-container">
+                            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&q=80&w=500" alt="Mendoan" class="menu-img">
+                        </div>
+                        <div class="menu-content">
+                            <h4 class="menu-item-title">Mendoan Hangat</h4>
+                            <p class="menu-item-desc">Tempe tipis berlapis adonan tepung daun bawang, digoreng setengah matang gurih.</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2">
+                                <span class="menu-price">Rp 5.000</span>
+                                <button class="btn-detail" onclick="showToast('Paling nikmat dimakan hangat bersama cabai rawit!')">Crispy <i class="fa-solid fa-wheat-awn"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: KHASIAT WEDANG (Infografis Sesuai Gambar 1) -->
+    <section id="khasiat" class="py-5 bg-charcoal" style="border-top: 1px solid rgba(229, 169, 59, 0.1);">
+        <div class="container py-5">
+            <div class="text-center section-header" data-aos="fade-up">
+                <span class="section-subtitle">Info Kesehatan & Khasiat</span>
+                <h2 class="section-title">Kebaikan Rempah Tradisional</h2>
+                <p class="text-muted max-w-600 mx-auto mt-3">Sajian wedang Angkringan Mas He 19 tidak hanya sekadar nikmat di lidah, namun juga sarat khasiat alami untuk menjaga kekebalan tubuh Anda.</p>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <!-- Wedang Uwuh Card -->
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="wedang-info-box h-100">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <i class="fa-solid fa-mug-hot text-warning fs-1"></i>
+                            <div>
+                                <h3 class="text-warning mb-1">Wedang Uwuh</h3>
+                                <p class="text-muted mb-0">Minuman Herbal Hangat Pembakar Semangat</p>
+                            </div>
+                        </div>
+                        
+                        <h5 class="mb-3 text-white">Manfaat Nyata:</h5>
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-fire"></i></div>
+                            <div>
+                                <h6 class="mb-1 text-white">Menghangatkan Tubuh</h6>
+                                <p class="text-muted small mb-0">Mengusir dingin dan meredakan masuk angin secara instan.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div>
+                                <h6 class="mb-1 text-white">Meningkatkan Daya Tahan Tubuh</h6>
+                                <p class="text-muted small mb-0">Kandungan antioksidan tinggi dari kayu secang dan cengkeh.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                            <div>
+                                <h6 class="mb-1 text-white">Melancarkan Sirkulasi Darah</h6>
+                                <p class="text-muted small mb-0">Melebarkan pembuluh darah secara alami agar tubuh bugar.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-face-smile"></i></div>
+                            <div>
+                                <h6 class="mb-1 text-white">Meredakan Batuk & Pegal-Pegal</h6>
+                                <p class="text-muted small mb-0">Mengendurkan otot kaku setelah lelah beraktivitas seharian.</p>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4 mb-3 text-white">Komposisi Bahan:</h5>
+                        <div>
+                            <span class="ingredient-tag">Jahe</span>
+                            <span class="ingredient-tag">Kayu Manis</span>
+                            <span class="ingredient-tag">Kayu Secang</span>
+                            <span class="ingredient-tag">Cengkeh</span>
+                            <span class="ingredient-tag">Daun Pala</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wedang Ronde Card -->
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="wedang-info-box h-100">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <i class="fa-solid fa-bowl-food text-warning fs-1"></i>
+                            <div>
+                                <h3 class="text-warning mb-1">Wedang Ronde</h3>
+                                <p class="text-muted mb-0">Seduhan Jahe Manis dengan Bola Tepung Ketan</p>
+                            </div>
+                        </div>
+                        
+                        <h5 class="mb-3 text-white">Manfaat Nyata:</h5>
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-fire"></i></div>
+                            <div>
+                                <h6 class="mb-1 text-white">Menghangatkan Tubuh</h6>
+                                <p class="text-muted small mb-0">Sari jahe merah murni menjaga temperatur tubuh ideal.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-wind"></i></div>
+                            <div>
+                                <h6 class="mb-1 text-white">Melancarkan Sirkulasi Darah</h6>
+                                <p class="text-muted small mb-0">Mengurangi penyumbatan pembuluh darah tubuh.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-lungs"></i></div>
+                            <div>
+                                <h6 class="mb-1 text-white">Meredakan Batuk & Pilek</h6>
+                                <p class="text-muted small mb-0">Melegakan tenggorokan dan mengencerkan dahak menyumbat.</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon"><i class="fa-solid fa-bed"></i></div>
+                            <div>
+                                <h6 class="mb-1 text-white">Meningkatkan Kualitas Tidur</h6>
+                                <p class="text-muted small mb-0">Merelaksasi saraf pusat agar tidur malam lebih nyenyak.</p>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4 mb-3 text-white">Komposisi Bahan:</h5>
+                        <div>
+                            <span class="ingredient-tag">Jahe Merah</span>
+                            <span class="ingredient-tag">Bola Tepung Ketan</span>
+                            <span class="ingredient-tag">Kapulaga</span>
+                            <span class="ingredient-tag">Lada Hitam</span>
+                            <span class="ingredient-tag">Kacang Tanah</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: KONTAK -->
+    <section id="kontak" class="contact-section py-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+                    <span class="section-subtitle">Hubungi Kami</span>
+                    <h2 class="section-title mb-4 text-start">Mari Mampir</h2>
+                    <p class="text-muted mb-4">Ingin memesan tempat untuk kumpul keluarga, merayakan ulang tahun, atau sekadar melakukan pesanan katering dalam jumlah banyak? Silakan hubungi kami atau langsung datang ke lokasi kami.</p>
+                    
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="benefit-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h6 class="mb-0 text-white">Lokasi Angkringan:</h6>
+                            <p class="text-muted mb-0">Jl. Selaras No. 19, Kota Palembang, Sumatra Selatan</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="benefit-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <h6 class="mb-0 text-white">Jam Operasional:</h6>
+                            <p class="text-muted mb-0">Setiap Hari: 16.00 WIB - 23.30 WIB</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="benefit-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h6 class="mb-0 text-white">Telepon/WhatsApp:</h6>
+                            <p class="text-muted mb-0">+62 812-3456-7819</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="contact-card">
+                        <h4 class="mb-4 text-warning">Kirim Pesan ke Mas He</h4>
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-white">Nama Lengkap</label>
+                                    <input type="text" class="form-control" id="contactName" required placeholder="Masukkan nama Anda">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-white">Nomor WhatsApp</label>
+                                    <input type="tel" class="form-control" id="contactPhone" required placeholder="Contoh: 08123456789">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-white">Pesan atau Pertanyaan</label>
+                                <textarea class="form-control" id="contactMessage" rows="4" required placeholder="Tuliskan pesan Anda di sini..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-gold w-100"><i class="fa-solid fa-paper-plane me-2"></i> Kirim ke WhatsApp</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Placeholder / Embed -->
+            <div class="row mt-5" data-aos="zoom-in">
+                <div class="col-12">
+                    <div class="rounded-3 overflow-hidden border border-warning" style="height: 350px;">
+                        <!-- Embed Google Maps Premium Mockup / Map real -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127504.4253909795!2d104.69292415132204!3d-2.990933924760592!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e3b75e44ccdfcef%3A0x3039d80b220cc70!2sPalembang%2C%20Palembang%20City%2C%20South%20Sumatra!5e0!3m2!1sen!2sid!4v1717548842000!5m2!1sen!2sid" 
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-5">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="footer-logo mb-3">Angkringan Mas He 19</h5>
+                    <p class="text-muted">Menyuguhkan kenyamanan nongkrong khas angkringan dipadukan dengan kualitas sajian wedang rempah modern yang menyehatkan jasmani.</p>
+                    <div class="mt-4">
+                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white mb-3">Tautan Pintas</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#beranda" class="text-muted text-decoration-none hover-gold">Beranda</a></li>
+                        <li class="mb-2"><a href="#tentang" class="text-muted text-decoration-none hover-gold">Tentang Kami</a></li>
+                        <li class="mb-2"><a href="#menu" class="text-muted text-decoration-none hover-gold">Menu Unggulan</a></li>
+                        <li class="mb-2"><a href="#khasiat" class="text-muted text-decoration-none hover-gold">Khasiat Rempah</a></li>
+                        <li class="mb-2"><a href="#kontak" class="text-muted text-decoration-none hover-gold">Kontak Lokasi</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white mb-3">Jam Kunjungan</h5>
+                    <p class="text-muted mb-2">Setiap Hari kerja & Akhir Pekan</p>
+                    <p class="text-warning mb-3" style="font-weight: 700; font-size: 1.1rem;">16.00 WIB - 23.30 WIB</p>
+                    <p class="text-muted small"><i class="fa-solid fa-circle-info me-2 text-warning"></i>Kunjungi kami saat malam hari untuk menikmati kehangatan Wedang Ronde terbaik.</p>
+                </div>
+            </div>
+            <hr class="my-4 rgba-white-1">
+            <div class="d-flex flex-col flex-md-row justify-content-between align-items-center text-muted text-center">
+                <p class="mb-0">&copy; 2026 Angkringan Mas He 19. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p class="mb-0">Dibuat penuh kehangatan oleh <span class="text-warning">Keluarga Mas He</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART FLOATING BUTTON -->
+    <div class="cart-floating" data-bs-toggle="modal" data-bs-target="#orderModal" title="Lihat Keranjang Pesanan">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span class="cart-count" id="cartBadgeCount">0</span>
+    </div>
+
+    <!-- MODAL: ORDER SIMULATOR (WA Order Generator) -->
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-charcoal text-white" style="border: 2px solid var(--primary-gold);">
+                <div class="modal-header border-bottom border-warning">
+                    <h5 class="modal-title" id="orderModalLabel" style="font-family: 'Playfair Display', serif; color: var(--primary-gold);">
+                        <i class="fa-solid fa-calculator me-2"></i>Kalkulator Pesanan Angkringan
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-shadow="none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted small">Pilih menu di bawah ini untuk menghitung total belanja Anda secara real-time. Pesanan dapat dikirimkan langsung ke WhatsApp kami untuk pemesanan cepat!</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle">
+                            <thead>
+                                <tr class="text-warning">
+                                    <th>Menu</th>
+                                    <th>Harga</th>
+                                    <th class="text-center" style="width: 150px;">Jumlah</th>
+                                    <th class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Minuman 1 -->
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-white">Wedang Ronde</div>
+                                        <div class="text-muted small">Bola Tepung Ketan & Sari Jahe</div>
+                                    </td>
+                                    <td>Rp 5.000</td>
+                                    <td>
+                                        <div class="input-group input-group-sm justify-content-center">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('ronde', -1)">-</button>
+                                            <input type="text" class="form-control text-center bg-dark text-white border-warning" id="qty-ronde" value="0" readonly style="max-width: 50px;">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('ronde', 1)">+</button>
+                                        </div>
+                                    </td>
+                                    <td class="text-end fw-bold" id="sub-ronde">Rp 0</td>
+                                </tr>
+                                <!-- Minuman 2 -->
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-white">Wedang Uwuh</div>
+                                        <div class="text-muted small">Herbal Secang Cengkeh</div>
+                                    </td>
+                                    <td>Rp 5.000</td>
+                                    <td>
+                                        <div class="input-group input-group-sm justify-content-center">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('uwuh', -1)">-</button>
+                                            <input type="text" class="form-control text-center bg-dark text-white border-warning" id="qty-uwuh" value="0" readonly style="max-width: 50px;">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('uwuh', 1)">+</button>
+                                        </div>
+                                    </td>
+                                    <td class="text-end fw-bold" id="sub-uwuh">Rp 0</td>
+                                </tr>
+                                <!-- Minuman 3 -->
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-white">Bandrek Anget</div>
+                                        <div class="text-muted small">Jahe Pekat Pedas Manis</div>
+                                    </td>
+                                    <td>Rp 5.000</td>
+                                    <td>
+                                        <div class="input-group input-group-sm justify-content-center">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('bandrek', -1)">-</button>
+                                            <input type="text" class="form-control text-center bg-dark text-white border-warning" id="qty-bandrek" value="0" readonly style="max-width: 50px;">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('bandrek', 1)">+</button>
+                                        </div>
+                                    </td>
+                                    <td class="text-end fw-bold" id="sub-bandrek">Rp 0</td>
+                                </tr>
+                                <!-- Minuman 4 -->
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-white">Boba All Varian</div>
+                                        <div class="text-muted small">Dingin Premium Susu Boba</div>
+                                    </td>
+                                    <td>Rp 5.000</td>
+                                    <td>
+                                        <div class="input-group input-group-sm justify-content-center">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('boba', -1)">-</button>
+                                            <input type="text" class="form-control text-center bg-dark text-white border-warning" id="qty-boba" value="0" readonly style="max-width: 50px;">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('boba', 1)">+</button>
+                                        </div>
+                                    </td>
+                                    <td class="text-end fw-bold" id="sub-boba">Rp 0</td>
+                                </tr>
+                                <!-- Cemilan 1 -->
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-white">Baso & Sosis Bakar</div>
+                                        <div class="text-muted small">Dibakar Fresh Arang</div>
+                                    </td>
+                                    <td>Rp 5.000</td>
+                                    <td>
+                                        <div class="input-group input-group-sm justify-content-center">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('sosis', -1)">-</button>
+                                            <input type="text" class="form-control text-center bg-dark text-white border-warning" id="qty-sosis" value="0" readonly style="max-width: 50px;">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('sosis', 1)">+</button>
+                                        </div>
+                                    </td>
+                                    <td class="text-end fw-bold" id="sub-sosis">Rp 0</td>
+                                </tr>
+                                <!-- Cemilan 2 -->
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-white">Pempek / Lenggang</div>
+                                        <div class="text-muted small">Cuko Khas Aren Asli</div>
+                                    </td>
+                                    <td>Rp 5.000</td>
+                                    <td>
+                                        <div class="input-group input-group-sm justify-content-center">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('pempek', -1)">-</button>
+                                            <input type="text" class="form-control text-center bg-dark text-white border-warning" id="qty-pempek" value="0" readonly style="max-width: 50px;">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('pempek', 1)">+</button>
+                                        </div>
+                                    </td>
+                                    <td class="text-end fw-bold" id="sub-pempek">Rp 0</td>
+                                </tr>
+                                <!-- Cemilan 3 -->
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-white">Tekwan Anget</div>
+                                        <div class="text-muted small">Kaldu Udang Gurih Segar</div>
+                                    </td>
+                                    <td>Rp 5.000</td>
+                                    <td>
+                                        <div class="input-group input-group-sm justify-content-center">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('tekwan', -1)">-</button>
+                                            <input type="text" class="form-control text-center bg-dark text-white border-warning" id="qty-tekwan" value="0" readonly style="max-width: 50px;">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('tekwan', 1)">+</button>
+                                        </div>
+                                    </td>
+                                    <td class="text-end fw-bold" id="sub-tekwan">Rp 0</td>
+                                </tr>
+                                <!-- Cemilan 4 -->
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-white">Mendoan Daun Bawang</div>
+                                        <div class="text-muted small">Tempe Tipis Tepung Gurih</div>
+                                    </td>
+                                    <td>Rp 5.000</td>
+                                    <td>
+                                        <div class="input-group input-group-sm justify-content-center">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('mendoan', -1)">-</button>
+                                            <input type="text" class="form-control text-center bg-dark text-white border-warning" id="qty-mendoan" value="0" readonly style="max-width: 50px;">
+                                            <button class="btn btn-outline-warning" type="button" onclick="updateQty('mendoan', 1)">+</button>
+                                        </div>
+                                    </td>
+                                    <td class="text-end fw-bold" id="sub-mendoan">Rp 0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Order Details Form -->
+                    <div class="mt-4 p-3 rounded" style="background-color: rgba(255, 255, 255, 0.02); border: 1px solid rgba(229, 169, 59, 0.2);">
+                        <h6 class="text-warning mb-3">Data Pemesan</h6>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small">Nama Pemesan</label>
+                                <input type="text" class="form-control form-control-sm" id="buyerName" placeholder="Nama Anda">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted small">Alamat/Nomor Meja</label>
+                                <input type="text" class="form-control form-control-sm" id="buyerTable" placeholder="Meja 4 / Bungkus Pulang">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <div>
+                            <span class="text-muted">Total Tagihan:</span>
+                            <h3 class="text-warning mb-0" id="grandTotalText">Rp 0</h3>
+                        </div>
+                        <button class="btn btn-gold px-4 py-2" onclick="sendWhatsAppOrder()">
+                            <i class="fa-brands fa-whatsapp me-2"></i> Kirim ke WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION SYSTEM -->
+    <div class="custom-toast" id="customToast">
+        <i class="fa-solid fa-circle-info me-2"></i> <span id="toastMessage">Pesan berhasil ditambahkan!</span>
+    </div>
+
+    <!-- ==========================================
+         SCRIPT (JAVASCRIPT KUSTOM)
+         ========================================== -->
+    <!-- Bootstrap 5.3 JS Bundle (Popper Included) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inisialisasi AOS Animation
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Efek Navbar Mengecil Saat Di-scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Filter Menu Interaktif
+        function filterMenu(category, btnElement) {
+            // Ganti status kelas aktif pada tombol filter
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // Saring card menu dengan animasi halus
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'block';
+                    setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50);
+                } else if (item.classList.contains(category)) {
+                    item.style.display = 'block';
+                    setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.8)';
+                    setTimeout(() => { item.style.display = 'none'; }, 300);
+                }
+            });
+        }
+
+        // Tampilkan Info Khasiat Wedang lewat Modal Detil khusus
+        function showWedangInfo(type) {
+            // Melompat / Scroll otomatis ke section "Khasiat Wedang" dengan halus
+            const khasiatSection = document.getElementById('khasiat');
+            khasiatSection.scrollIntoView({ behavior: 'smooth' });
+            showToast('Informasi lengkap khasiat Wedang dapat dilihat di bawah ini!');
+        }
+
+        // Toast Notification System
+        function showToast(message) {
+            const toast = document.getElementById('customToast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        // --- SISTEM ORDER SIMULATOR & KERANJANG BELANJA ---
+        const menuPrices = {
+            ronde: 5000,
+            uwuh: 5000,
+            bandrek: 5000,
+            boba: 5000,
+            sosis: 5000,
+            pempek: 5000,
+            tekwan: 5000,
+            mendoan: 5000
+        };
+
+        const menuNames = {
+            ronde: "Wedang Ronde",
+            uwuh: "Wedang Uwuh",
+            bandrek: "Bandrek Anget",
+            boba: "Boba All Varian",
+            sosis: "Sosis & Baso Bakar",
+            pempek: "Pempek / Lenggang",
+            tekwan: "Tekwan Anget",
+            mendoan: "Mendoan Hangat"
+        };
+
+        const orderQuantities = {
+            ronde: 0,
+            uwuh: 0,
+            bandrek: 0,
+            boba: 0,
+            sosis: 0,
+            pempek: 0,
+            tekwan: 0,
+            mendoan: 0
+        };
+
+        function updateQty(item, change) {
+            let currentQty = orderQuantities[item];
+            let newQty = currentQty + change;
+            if (newQty < 0) newQty = 0;
+            
+            orderQuantities[item] = newQty;
+            document.getElementById(`qty-${item}`).value = newQty;
+            
+            // Hitung Subtotal item tersebut
+            let subtotal = newQty * menuPrices[item];
+            document.getElementById(`sub-${item}`).innerText = formatRupiah(subtotal);
+            
+            calculateGrandTotal();
+        }
+
+        function calculateGrandTotal() {
+            let grandTotal = 0;
+            let totalItems = 0;
+            
+            for (let key in orderQuantities) {
+                grandTotal += orderQuantities[key] * menuPrices[key];
+                totalItems += orderQuantities[key];
+            }
+            
+            document.getElementById('grandTotalText').innerText = formatRupiah(grandTotal);
+            
+            // Update Floating Cart Badge
+            const badge = document.getElementById('cartBadgeCount');
+            badge.innerText = totalItems;
+            
+            if (totalItems > 0) {
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        }
+
+        // Kirim pesanan ter-kalkulasi langsung ke WhatsApp Angkringan
+        function sendWhatsAppOrder() {
+            let buyerName = document.getElementById('buyerName').value.trim() || 'Pelanggan';
+            let buyerTable = document.getElementById('buyerTable').value.trim() || 'Bungkus / Umum';
+            
+            let message = `*HALO MAS HE 19! SAYA MAU PESAN ANGKRINGAN*\n\n`;
+            message += `*Nama Pemesan:* ${buyerName}\n`;
+            message += `*Meja/Pengantaran:* ${buyerTable}\n`;
+            message += `-------------------------------------------\n`;
+            
+            let hasItems = false;
+            let grandTotal = 0;
+            
+            for (let key in orderQuantities) {
+                if (orderQuantities[key] > 0) {
+                    hasItems = true;
+                    let subtotal = orderQuantities[key] * menuPrices[key];
+                    grandTotal += subtotal;
+                    message += `• *${menuNames[key]}* x ${orderQuantities[key]} = ${formatRupiah(subtotal)}\n`;
+                }
+            }
+            
+            if (!hasItems) {
+                showToast("Anda belum memilih item belanja apapun!");
+                return;
+            }
+            
+            message += `-------------------------------------------\n`;
+            message += `*Total Tagihan:* *${formatRupiah(grandTotal)}*\n\n`;
+            message += `Mohon segera dikonfirmasi dan disajikan hangat ya Mas He. Terima kasih! 🙏🔥`;
+            
+            // Generate link WhatsApp (menggunakan nomor resmi fiktif / Anda bisa mengganti nomor di bawah ini)
+            let whatsappUrl = `https://api.whatsapp.com/send?phone=6281234567819&text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Handle Contact Form Submit direct ke WhatsApp
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            let name = document.getElementById('contactName').value.trim();
+            let phone = document.getElementById('contactPhone').value.trim();
+            let msg = document.getElementById('contactMessage').value.trim();
+            
+            let template = `*Halo Angkringan Mas He 19!*\n\nSaya ingin menanyakan informasi lebih lanjut:\n\n*Nama:* ${name}\n*No. HP:* ${phone}\n*Pesan:* ${msg}\n\nMohon dikabari, terima kasih!`;
+            let whatsappUrl = `https://api.whatsapp.com/send?phone=6281234567819&text=${encodeURIComponent(template)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
